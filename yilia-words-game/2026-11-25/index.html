@@ -409,8 +409,8 @@ function showQuizQ() {
     }).join('');
     card.innerHTML = `
       <div id="quiz-done">🏆 完成！你答对了 ${quizScore} / ${quizTotal} 题</div>
-      <div id="quiz-review">${review}</div>
       <div id="quiz-stats">${statsHTML()}</div>
+      <div id="quiz-review">${review}</div>
       <button id="quiz-restart" onclick="renderQuiz()">再玩一次</button>`;
     return;
   }
