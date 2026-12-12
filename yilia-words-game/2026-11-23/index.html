@@ -393,8 +393,10 @@ function showQuizQ() {
     } else {
       review = '<div class="review-title">📋 作答回顾：❌ 标记的 ' + wrong.length + ' 题请重点记忆</div>';
     }
-    // 完整回顾列表（每行：中文释义 + 下方英文单词，外教也能看懂；答错的标 ❌ 重点记忆）
-    review += quizLog.map((r, i) => {
+    // 完整回顾列表：错题排最前（截图首屏即可看到重点记忆项），每题保留原始题号
+    const reviewList = quizLog.map((r, i) => ({ r, no: i + 1 }))
+      .sort((a, b) => (a.r.ok ? 1 : 0) - (b.r.ok ? 1 : 0));
+    review += reviewList.map(({ r, no }) => {
       const w = WORDS.find(x => x.word === r.word) || { word: r.word, meaning: r.correct };
       const mark = r.ok ? '<span class="review-mark">✅</span>'
                         : '<span class="review-mark">❌ 重点记忆</span>';
@@ -402,7 +404,7 @@ function showQuizQ() {
         ? '<div class="review-sub"><span class="review-en">' + w.word + '</span></div>'
         : '<div class="review-sub"><span class="review-en">' + w.word + '</span> · 你答「' + r.you + '」，正确答案「' + r.correct + '」</div>';
       return '<div class="review-item ' + (r.ok ? 'ok' : 'bad') + '">' +
-        '<div class="review-main"><span>' + (i+1) + '.</span>' +
+        '<div class="review-main"><span>' + no + '.</span>' +
         '<span class="review-cn">' + w.meaning + '</span>' + mark + '</div>' + sub + '</div>';
     }).join('');
     card.innerHTML = `

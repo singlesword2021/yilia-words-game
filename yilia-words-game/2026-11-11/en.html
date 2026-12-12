@@ -393,8 +393,10 @@ function showQuizQ() {
     } else {
       review = '<div class="review-title">📋 Review: ❌ means review these ' + wrong.length + ' words again</div>';
     }
-    // 完整回顾列表（每行：中文释义 + 下方英文单词，外教也能看懂；答错的标 ❌ 重点记忆）
-    review += quizLog.map((r, i) => {
+    // Full review list: wrong answers first (visible at top of screenshot for review), keep original question numbers
+    const reviewList = quizLog.map((r, i) => ({ r, no: i + 1 }))
+      .sort((a, b) => (a.r.ok ? 1 : 0) - (b.r.ok ? 1 : 0));
+    review += reviewList.map(({ r, no }) => {
       const w = WORDS.find(x => x.word === r.word) || { word: r.word, meaning: r.correct };
       const mark = r.ok ? '<span class="review-mark">✅</span>'
                         : '<span class="review-mark">❌ Review</span>';
@@ -402,7 +404,7 @@ function showQuizQ() {
         ? '<div class="review-sub"><span class="review-en">' + w.word + '</span></div>'
         : '<div class="review-sub"><span class="review-en">' + w.word + '</span> · You picked「' + r.you + '」, correct:「' + r.correct + '」</div>';
       return '<div class="review-item ' + (r.ok ? 'ok' : 'bad') + '">' +
-        '<div class="review-main"><span>' + (i+1) + '.</span>' +
+        '<div class="review-main"><span>' + no + '.</span>' +
         '<span class="review-cn">' + w.meaning + '</span>' + mark + '</div>' + sub + '</div>';
     }).join('');
     card.innerHTML = `
