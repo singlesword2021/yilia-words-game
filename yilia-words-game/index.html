@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yilia 的英语单词小游戏 - 首页</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: "PingFang SC","Microsoft YaHei",sans-serif;
+    background: linear-gradient(160deg,#fdf6e3 0%,#fbe4d6 100%);
+    min-height:100vh; color:#4a3f35;
+  }
+  header { text-align:center; padding:40px 16px 20px; }
+  header h1 { font-size:32px; color:#e07856; letter-spacing:2px; }
+  header p { color:#a08a76; margin-top:8px; font-size:16px; }
+  main { max-width:720px; margin:0 auto; padding:0 16px 40px; }
+  .list { display:flex; flex-direction:column; gap:14px; margin-top:24px; }
+  .item { display:flex; align-items:center; justify-content:space-between;
+    background:#fff; border-radius:16px; padding:18px 22px;
+    box-shadow:0 3px 10px rgba(0,0,0,.06); cursor:pointer;
+    border:2px solid transparent; transition:.2s; text-decoration:none; color:inherit;
+  }
+  .item:hover { transform:translateY(-3px); box-shadow:0 6px 18px rgba(0,0,0,.10); border-color:#e07856; }
+  .item .date { font-size:18px; font-weight:800; color:#e07856; }
+  .item .desc { font-size:15px; font-weight:600; color:#4a3f35; }
+  .item .arrow { font-size:22px; color:#b08a5a; }
+  .date-group { background:#fff; border-radius:18px; padding:16px 20px; box-shadow:0 3px 10px rgba(0,0,0,.06); }
+  .date-group .date { font-size:18px; font-weight:800; color:#e07856; margin-bottom:10px; }
+  .lang-links { display:flex; gap:12px; flex-wrap:wrap; }
+  .lang-links .item { flex:1; min-width:150px; padding:14px 18px; }
+  footer { text-align:center; color:#c0a88a; font-size:13px; padding:20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎮 Yilia 的英语单词小游戏</h1>
+  <p>Yilia's English Word Games</p>
+  <p>选择一个日期，开始玩游戏吧！<br>Pick a date and start playing!</p>
+</header>
+<main>
+  <div class="list" id="gameList">
+    <div class="date-group">
+      <div class="date">📅 2026-12-07</div>
+      <div class="lang-links">
+        <a class="item" href="2026-12-07/">
+          <div><div class="desc">🇨🇳 中文版</div></div>
+          <div class="arrow">→</div>
+        </a>
+        <a class="item" href="2026-12-07/en.html">
+          <div><div class="desc">🇬🇧 English</div></div>
+          <div class="arrow">→</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="date-group">
+      <div class="date">📅 2026-12-05</div>
+      <div class="lang-links">
+        <a class="item" href="2026-12-05/">
+          <div><div class="desc">🇨🇳 中文版</div></div>
+          <div class="arrow">→</div>
+        </a>
+        <a class="item" href="2026-12-05/en.html">
+          <div><div class="desc">🇬🇧 English</div></div>
+          <div class="arrow">→</div>
+        </a>
+      </div>
+    </div>
+    <div class="date-group">
+      <div class="date">📅 2026-11-25</div>
+      <div class="lang-links">
+        <a class="item" href="2026-11-25/">
+          <div><div class="desc">🇨🇳 中文版</div></div>
+          <div class="arrow">→</div>
+        </a>
+        <a class="item" href="2026-11-25/en.html">
+          <div><div class="desc">🇬🇧 English</div></div>
+          <div class="arrow">→</div>
+        </a>
+      </div>
+    </div>
+    <div class="date-group">
+      <div class="date">📅 2026-11-23</div>
+      <div class="lang-links">
+        <a class="item" href="2026-11-23/">
+          <div><div class="desc">🇨🇳 中文版</div></div>
+          <div class="arrow">→</div>
+        </a>
+        <a class="item" href="2026-11-23/en.html">
+          <div><div class="desc">🇬🇧 English</div></div>
+          <div class="arrow">→</div>
+        </a>
+      </div>
+    </div>
+    <div class="date-group">
+      <div class="date">📅 2026-11-18</div>
+      <div class="lang-links">
+        <a class="item" href="2026-11-18/">
+          <div><div class="desc">🇨🇳 中文版</div></div>
+          <div class="arrow">→</div>
+        </a>
+        <a class="item" href="2026-11-18/en.html">
+          <div><div class="desc">🇬🇧 English</div></div>
+          <div class="arrow">→</div>
+        </a>
+      </div>
+    </div>
+    <div class="date-group">
+      <div class="date">📅 2026-11-11</div>
+      <div class="lang-links">
+        <a class="item" href="2026-11-11/">
+          <div><div class="desc">🇨🇳 中文版</div></div>
+          <div class="arrow">→</div>
+        </a>
+        <a class="item" href="2026-11-11/en.html">
+          <div><div class="desc">🇬🇧 English</div></div>
+          <div class="arrow">→</div>
+        </a>
+      </div>
+    </div>
+    <div class="date-group">
+      <div class="date">📅 2026-11-09</div>
+      <div class="lang-links">
+        <a class="item" href="2026-11-09/">
+          <div><div class="desc">🇨🇳 中文版</div></div>
+          <div class="arrow">→</div>
+        </a>
+        <a class="item" href="2026-11-09/en.html">
+          <div><div class="desc">🇬🇧 English</div></div>
+          <div class="arrow">→</div>
+        </a>
+      </div>
+    </div>
+    <div class="date-group">
+      <div class="date">📅 2026-10-26</div>
+      <div class="lang-links">
+        <a class="item" href="2026-10-26/">
+          <div><div class="desc">🇨🇳 中文版</div></div>
+          <div class="arrow">→</div>
+        </a>
+        <a class="item" href="2026-10-26/en.html">
+          <div><div class="desc">🇬🇧 English</div></div>
+          <div class="arrow">→</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>Made with ❤️ for Yilia</footer>
+</body>
+</html>
